@@ -1,0 +1,11 @@
+feature,relative_design_importance
+scheduled_days,1.0
+fb_shipmode_late_rate,0.95
+risk_accumulation_score,0.9
+signal_persistence,0.85
+fb_region_late_rate,0.8
+fb_category_late_rate,0.76
+signal_spread,0.7
+interaction_amplification,0.66
+fb_lane_volume_7d,0.55
+log_category_attention,0.35
