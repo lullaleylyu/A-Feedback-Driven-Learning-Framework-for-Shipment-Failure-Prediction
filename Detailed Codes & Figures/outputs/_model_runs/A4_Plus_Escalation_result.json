@@ -1,0 +1,33 @@
+{
+  "ROC_AUC": 0.8571336621593888,
+  "PR_AUC": 0.8938065786957115,
+  "Accuracy": 0.7479503656104587,
+  "Precision": 0.7382962394474291,
+  "Recall": 0.8394415357766143,
+  "F1": 0.7856267864434463,
+  "F2": 0.8170545269237303,
+  "Brier": 0.15267307429179353,
+  "Threshold": 0.3999999999999999,
+  "TN": 7747,
+  "FP": 4433,
+  "FN": 2392,
+  "TP": 12506,
+  "ConfusionMatrix": [
+    [
+      7747,
+      4433
+    ],
+    [
+      2392,
+      12506
+    ]
+  ],
+  "Model": "A4_Plus_Escalation",
+  "Model_Type": "hgb",
+  "Feature_Key": "A4_Plus_Escalation",
+  "Threshold_Policy": "f1",
+  "Cost_FN": 5,
+  "Cost_FP": 1,
+  "Total_Cost": 16393,
+  "Cost_per_1000_shipments": 605.3992170765936
+}

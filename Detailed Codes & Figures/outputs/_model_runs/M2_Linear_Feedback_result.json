@@ -1,0 +1,33 @@
+{
+  "ROC_AUC": 0.8350892086990661,
+  "PR_AUC": 0.878273733318359,
+  "Accuracy": 0.7358372110200162,
+  "Precision": 0.7403338918885372,
+  "Recall": 0.8007115048999865,
+  "F1": 0.7693399116442553,
+  "F2": 0.7878607753781124,
+  "Brier": 0.18187338405786538,
+  "Threshold": 0.605,
+  "TN": 7996,
+  "FP": 4184,
+  "FN": 2969,
+  "TP": 11929,
+  "ConfusionMatrix": [
+    [
+      7996,
+      4184
+    ],
+    [
+      2969,
+      11929
+    ]
+  ],
+  "Model": "M2_Linear_Feedback",
+  "Model_Type": "linear",
+  "Feature_Key": "feedback",
+  "Threshold_Policy": "f1",
+  "Cost_FN": 5,
+  "Cost_FP": 1,
+  "Total_Cost": 19029,
+  "Cost_per_1000_shipments": 702.7476179924662
+}

@@ -1,0 +1,33 @@
+{
+  "ROC_AUC": 0.7989516175786262,
+  "PR_AUC": 0.8588678929389514,
+  "Accuracy": 0.6256001181771179,
+  "Precision": 0.5980715345310698,
+  "Recall": 0.9742247281514297,
+  "F1": 0.7411530409028239,
+  "F2": 0.8653708561888862,
+  "Brier": 0.16660390723682725,
+  "Threshold": 0.3449999999999999,
+  "TN": 2426,
+  "FP": 9754,
+  "FN": 384,
+  "TP": 14514,
+  "ConfusionMatrix": [
+    [
+      2426,
+      9754
+    ],
+    [
+      384,
+      14514
+    ]
+  ],
+  "Model": "A2_Plus_Historical_Feedback",
+  "Model_Type": "hgb",
+  "Feature_Key": "A2_Plus_Historical_Feedback",
+  "Threshold_Policy": "f1",
+  "Cost_FN": 5,
+  "Cost_FP": 1,
+  "Total_Cost": 11674,
+  "Cost_per_1000_shipments": 431.12489844153924
+}

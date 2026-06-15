@@ -1,0 +1,33 @@
+{
+  "ROC_AUC": 0.801818584216129,
+  "PR_AUC": 0.8609273981413139,
+  "Accuracy": 0.6211684762537854,
+  "Precision": 0.5927258193445244,
+  "Recall": 0.9954356289434824,
+  "F1": 0.7430231975549877,
+  "F2": 0.8763532359476197,
+  "Brier": 0.16610066546437338,
+  "Threshold": 0.30499999999999994,
+  "TN": 1990,
+  "FP": 10190,
+  "FN": 68,
+  "TP": 14830,
+  "ConfusionMatrix": [
+    [
+      1990,
+      10190
+    ],
+    [
+      68,
+      14830
+    ]
+  ],
+  "Model": "A1_Baseline_Operational",
+  "Model_Type": "hgb",
+  "Feature_Key": "A1_Baseline_Operational",
+  "Threshold_Policy": "f1",
+  "Cost_FN": 5,
+  "Cost_FP": 1,
+  "Total_Cost": 10530,
+  "Cost_per_1000_shipments": 388.8765787724352
+}
