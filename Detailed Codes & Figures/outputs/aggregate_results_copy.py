@@ -169,4 +169,4 @@ def main(output_dir=config.DEFAULT_OUTPUT_DIR):
 
 
 if __name__ == '__main__':
-    main()
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else config.DEFAULT_OUTPUT_DIR)

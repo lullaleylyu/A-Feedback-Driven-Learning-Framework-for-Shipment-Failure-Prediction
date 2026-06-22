@@ -87,7 +87,13 @@ tokenized_access_logs(1).csv
 Then run:
 
 ```bash
-bash run_all.sh
+bash run_all.sh /path/to/data outputs
+```
+
+You can also set `DATA_DIR` and `OUTPUT_DIR`:
+
+```bash
+DATA_DIR=/path/to/data OUTPUT_DIR=outputs bash run_all.sh
 ```
 
 Or run the steps manually:
@@ -101,3 +107,5 @@ python aggregate_results.py
 ## Notes on interpretation
 
 The enhanced model should be positioned as a stronger early-warning and risk-ranking framework. It now has a clearer empirical advantage over the previous linear version, especially in ROC-AUC, PR-AUC, and F1. The cost-sensitive version should be used when the operational objective is to reduce missed shipment failures under an asymmetric false-negative cost assumption.
+
+Important code-review caveat: source code now initializes cold-start feedback priors with a fixed neutral prior rather than the full-sample target mean. The raw files are not included here, so regenerate the result CSV/JSON files before final journal submission and refresh manuscript numbers if they change.

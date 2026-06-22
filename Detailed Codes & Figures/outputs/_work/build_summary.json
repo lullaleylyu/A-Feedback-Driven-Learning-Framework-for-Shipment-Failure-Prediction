@@ -1,5 +1,6 @@
 {
   "n_rows": 180519,
   "target_rate_all": 0.5482913155955883,
-  "modeling_frame_pickle": "/mnt/data/semiconductor_framework_enhanced_modular_package/outputs/_work/modeling_frame.pkl"
+  "modeling_frame_pickle": "outputs/_work/modeling_frame.pkl",
+  "provenance_note": "Packaged summary was generated before the code-review cold-start-prior fix and before final aggregation removed the temporary modeling_frame.pkl. Regenerate from raw data before final journal submission."
 }

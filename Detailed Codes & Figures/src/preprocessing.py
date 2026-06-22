@@ -18,7 +18,12 @@ def prepare_base_frame(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def add_access_log_attention(df: pd.DataFrame, logs: pd.DataFrame) -> pd.DataFrame:
-    """Add product/category attention proxies from tokenized access logs."""
+    """Add product/category attention proxies from tokenized access logs.
+
+    The public tokenized log file does not provide event timestamps aligned to the
+    shipment records. These are therefore static catalog-level proxies, not
+    leakage-controlled behavioral time-series features.
+    """
     out = df.copy()
     log_df = logs.copy()
     log_df['Product_norm'] = log_df['Product'].astype(str).str.strip().str.lower()

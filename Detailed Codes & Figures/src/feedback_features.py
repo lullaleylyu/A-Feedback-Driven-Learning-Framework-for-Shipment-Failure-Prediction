@@ -2,6 +2,8 @@
 import numpy as np
 import pandas as pd
 
+from . import config
+
 
 def add_expanding_mean_shifted(frame: pd.DataFrame, group_col: str, value_col: str, out_col: str) -> pd.DataFrame:
     """Add grouped expanding mean shifted by one row to avoid label leakage."""
@@ -10,6 +12,15 @@ def add_expanding_mean_shifted(frame: pd.DataFrame, group_col: str, value_col: s
     ccnt = frame.groupby(group_col, sort=False).cumcount()
     frame[out_col] = csum / ccnt.replace(0, np.nan)
     return frame
+
+
+def _prior_series(out: pd.DataFrame, value_col: str, default_prior: float = config.DEFAULT_PRIOR_RATE) -> pd.Series:
+    """Prior value available before each row, with a fixed cold-start default.
+
+    Do not initialize missing priors with the full-sample target mean; that would
+    leak future labels into early or previously unseen groups.
+    """
+    return out[value_col].expanding().mean().shift(1).fillna(default_prior)
 
 
 def _add_shifted_daily_rolling_rate(out: pd.DataFrame, group_cols, value_col: str, out_col: str, window_days: int):
@@ -63,7 +74,7 @@ def add_historical_feedback_features(df: pd.DataFrame) -> pd.DataFrame:
     )
     out = out.merge(lane_daily[['Market', 'Order Region', 'order_date', 'fb_lane_volume_7d']], how='left', on=['Market', 'Order Region', 'order_date'])
 
-    global_prior = out['shipment_failure'].expanding().mean().shift(1).fillna(out['shipment_failure'].mean())
+    global_prior = _prior_series(out, 'shipment_failure')
     for col in [c for c in out.columns if c.startswith('fb_')]:
         if 'rate' in col:
             out[col] = out[col].fillna(global_prior)
@@ -95,7 +106,7 @@ def add_rolling_feedback_features(df: pd.DataFrame) -> pd.DataFrame:
     ]:
         out = _add_ewma_shifted(out, grp, 'shipment_failure', col, alpha=0.20)
 
-    prior = out['shipment_failure'].expanding().mean().shift(1).fillna(out['shipment_failure'].mean())
+    prior = _prior_series(out, 'shipment_failure')
     for col in [c for c in out.columns if c.startswith('roll_') or c.startswith('ewma_')]:
         out[col] = out[col].fillna(prior)
     return out
@@ -104,7 +115,7 @@ def add_rolling_feedback_features(df: pd.DataFrame) -> pd.DataFrame:
 def add_escalation_and_risk_features(df: pd.DataFrame) -> pd.DataFrame:
     """Add framework equations: persistence, intensity, spread, amplification, risk score."""
     out = df.copy()
-    prior = out['shipment_failure'].mean()
+    prior = _prior_series(out, 'shipment_failure')
     persistence_cols = [
         'fb_market_late_rate', 'fb_region_late_rate', 'fb_shipmode_late_rate',
         'fb_category_late_rate', 'fb_country_late_rate',
@@ -119,7 +130,7 @@ def add_escalation_and_risk_features(df: pd.DataFrame) -> pd.DataFrame:
         'fb_category_late_rate', 'fb_orderstatus_late_rate',
         'roll_shipmode_region_late_rate_14d', 'roll_category_market_late_rate_14d'
     ]
-    out['signal_spread'] = (out[spread_cols] > prior).sum(axis=1)
+    out['signal_spread'] = out[spread_cols].gt(prior, axis=0).sum(axis=1)
     out['interaction_amplification'] = out['signal_persistence'] * (1 + out['signal_intensity']) * (1 + out['signal_spread'] / 7.0)
     out['risk_accumulation_score'] = (
         0.35 * out['signal_persistence']

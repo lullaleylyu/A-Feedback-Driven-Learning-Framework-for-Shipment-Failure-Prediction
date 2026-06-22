@@ -71,6 +71,7 @@
     "Cost_per_1000_shipments": 382.67228007976956
   },
   "raw_data_note": "Raw DataCo and access-log files are not included in this zip because of file size. Place them in /mnt/data or provide a data directory containing the expected filenames.",
+  "code_review_note": "Source code now initializes cold-start feedback priors with a fixed neutral prior rather than the full-sample target mean. These packaged metrics were not regenerated because raw data are unavailable in the repository.",
   "lowest_cost_scenario": {
     "ROC_AUC": 0.8581933171841097,
     "PR_AUC": 0.8944401011821688,

@@ -77,6 +77,7 @@ This note records the skeptical review pass applied on branch `codex/journal-rub
 ## Residual Reviewer Risks
 
 - Raw input data are not included in the repository, so I did not rerun the full experiment from raw files.
+- A follow-up code review found and fixed a cold-start prior issue in which missing historical/rolling feedback priors used the full-sample target mean. The packaged outputs were not regenerated because raw data are unavailable in the repository, so rerun the corrected pipeline before journal submission and refresh manuscript numbers if needed.
 - `Order Status` remains in the configured categorical feature list. The manuscript now discloses that production use requires timestamp verification or exclusion, but the strongest future robustness test would rerun the model without status fields.
 - Cost-sensitive results remain scenario-based because no actual expediting, SLA, customer-loss, or review-capacity costs are available.
 - The paper remains an offline proxy-data validation, not direct semiconductor field validation.

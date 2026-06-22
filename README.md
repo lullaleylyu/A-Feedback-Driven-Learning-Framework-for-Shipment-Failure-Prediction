@@ -46,21 +46,27 @@ By default the scripts look for these files in `/mnt/data`:
 - `DescriptionDataCoSupplyChain(2).csv`
 - `tokenized_access_logs(1).csv`
 
-If your data files are somewhere else, use `--data-dir`.
+If your data files are somewhere else, pass the directory to the run script or set `DATA_DIR`.
 
 ## How to run
 
 Install dependencies:
 
 ```bash
+cd "Detailed Codes & Figures"
 pip install -r requirements.txt
 ```
 
 Run the enhanced experiment workflow:
 
 ```bash
-cd "Detailed Codes & Figures"
-bash run_all.sh
+bash run_all.sh /path/to/data outputs
+```
+
+Equivalent environment-variable form:
+
+```bash
+DATA_DIR=/path/to/data OUTPUT_DIR=outputs bash run_all.sh
 ```
 
 ## Main experiment output
@@ -113,6 +119,7 @@ The enhanced nonlinear feedback model improves ROC-AUC, PR-AUC, and F1 relative 
 
 - The dataset is a general DataCo fulfillment dataset, not semiconductor-specific field data.
 - The feedback loop is an offline shifted-memory approximation, not a deployed online learning system.
+- Product/category access-log counts are static proxy features because the packaged tokenized logs are not timestamp-aligned to shipment prediction times.
 - Cost-sensitive results are scenario analyses based on assumed false-negative/false-positive cost ratios.
 - The strongest empirical claim is risk ranking and early-warning triage under the reported split, not causal explanation or automatic intervention.
 

@@ -9,6 +9,7 @@ TEST_RATIO = 0.15
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA_DIR = Path('/mnt/data')
 DEFAULT_OUTPUT_DIR = PACKAGE_ROOT / 'outputs'
+DEFAULT_PRIOR_RATE = 0.5
 
 DATA_FILE = 'DataCoSupplyChainDataset(1).csv'
 DESCRIPTION_FILE = 'DescriptionDataCoSupplyChain(2).csv'
