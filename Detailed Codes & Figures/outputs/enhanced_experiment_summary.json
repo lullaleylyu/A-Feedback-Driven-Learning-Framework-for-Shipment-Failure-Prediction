@@ -5,27 +5,27 @@
   "test_rows": 27078,
   "target_rate_all": 0.5482913155955883,
   "best_by_f1": {
-    "ROC_AUC": 0.8581933171841097,
-    "PR_AUC": 0.8944401011821688,
-    "Accuracy": 0.7489105546938474,
-    "Precision": 0.7374377015537965,
-    "Recall": 0.8442072761444489,
-    "F1": 0.7872187275060245,
-    "F2": 0.8204495935913996,
-    "Brier": 0.15216923661395704,
-    "Threshold": 0.3999999999999999,
-    "TN": 7702,
-    "FP": 4478,
-    "FN": 2321,
-    "TP": 12577,
+    "ROC_AUC": 0.8575374368364979,
+    "PR_AUC": 0.8940704955546314,
+    "Accuracy": 0.7487259029470419,
+    "Precision": 0.7396943852167733,
+    "Recall": 0.8383004430124849,
+    "F1": 0.7859165565414385,
+    "F2": 0.8165306762906009,
+    "Brier": 0.15257898630366354,
+    "Threshold": 0.4099999999999999,
+    "TN": 7785,
+    "FP": 4395,
+    "FN": 2409,
+    "TP": 12489,
     "ConfusionMatrix": [
       [
-        7702,
-        4478
+        7785,
+        4395
       ],
       [
-        2321,
-        12577
+        2409,
+        12489
       ]
     ],
     "Model": "M4_GB_Feedback_F1",
@@ -34,31 +34,31 @@
     "Threshold_Policy": "f1",
     "Cost_FN": 5,
     "Cost_FP": 1,
-    "Total_Cost": 16083,
-    "Cost_per_1000_shipments": 593.950808774651
+    "Total_Cost": 16440,
+    "Cost_per_1000_shipments": 607.1349434965655
   },
   "best_cost_fn5": {
-    "ROC_AUC": 0.8581933171841097,
-    "PR_AUC": 0.8944401011821688,
-    "Accuracy": 0.6570647758327793,
-    "Precision": 0.6186670049902732,
-    "Recall": 0.9819438850852463,
-    "F1": 0.7590805313408053,
-    "F2": 0.8787452846055888,
-    "Brier": 0.15216923661395704,
-    "Threshold": 0.16999999999999998,
-    "TN": 3163,
-    "FP": 9017,
-    "FN": 269,
-    "TP": 14629,
+    "ROC_AUC": 0.8575374368364979,
+    "PR_AUC": 0.8940704955546314,
+    "Accuracy": 0.6624196764901396,
+    "Precision": 0.6231865451277443,
+    "Recall": 0.977446637132501,
+    "F1": 0.7611132889063112,
+    "F2": 0.8776624597692836,
+    "Brier": 0.15257898630366354,
+    "Threshold": 0.185,
+    "TN": 3375,
+    "FP": 8805,
+    "FN": 336,
+    "TP": 14562,
     "ConfusionMatrix": [
       [
-        3163,
-        9017
+        3375,
+        8805
       ],
       [
-        269,
-        14629
+        336,
+        14562
       ]
     ],
     "Model": "GB_Feedback_CostOpt_FN5",
@@ -67,33 +67,31 @@
     "Threshold_Policy": "cost_fn5",
     "Cost_FN": 5,
     "Cost_FP": 1,
-    "Total_Cost": 10362,
-    "Cost_per_1000_shipments": 382.67228007976956
+    "Total_Cost": 10485,
+    "Cost_per_1000_shipments": 387.21471305118547
   },
-  "raw_data_note": "Raw DataCo and access-log files are not included in this zip because of file size. Place them in /mnt/data or provide a data directory containing the expected filenames.",
-  "code_review_note": "Source code now initializes cold-start feedback priors with a fixed neutral prior rather than the full-sample target mean. These packaged metrics were not regenerated because raw data are unavailable in the repository.",
   "lowest_cost_scenario": {
-    "ROC_AUC": 0.8581933171841097,
-    "PR_AUC": 0.8944401011821688,
-    "Accuracy": 0.7055912548932712,
-    "Precision": 0.6632412557744886,
-    "Recall": 0.9444220700765203,
-    "F1": 0.7792423571112096,
-    "F2": 0.8706036680444521,
-    "Brier": 0.15216923661395704,
-    "Threshold": 0.255,
-    "TN": 5036,
-    "FP": 7144,
-    "FN": 828,
-    "TP": 14070,
+    "ROC_AUC": 0.8575374368364979,
+    "PR_AUC": 0.8940704955546314,
+    "Accuracy": 0.7095428022749095,
+    "Precision": 0.6681329189576859,
+    "Recall": 0.9379782521143778,
+    "F1": 0.7803870103035211,
+    "F2": 0.8678748431813382,
+    "Brier": 0.15257898630366354,
+    "Threshold": 0.275,
+    "TN": 5239,
+    "FP": 6941,
+    "FN": 924,
+    "TP": 13974,
     "ConfusionMatrix": [
       [
-        5036,
-        7144
+        5239,
+        6941
       ],
       [
-        828,
-        14070
+        924,
+        13974
       ]
     ],
     "Model": "GB_Feedback_CostOpt_FN3",
@@ -102,7 +100,8 @@
     "Threshold_Policy": "cost_fn3",
     "Cost_FN": 3,
     "Cost_FP": 1,
-    "Total_Cost": 9628,
-    "Cost_per_1000_shipments": 355.56540364871853
-  }
+    "Total_Cost": 9713,
+    "Cost_per_1000_shipments": 358.70448334441244
+  },
+  "raw_data_note": "Raw DataCo and access-log files are not included in this zip because of file size. Place them in /mnt/data or provide a data directory containing the expected filenames."
 }

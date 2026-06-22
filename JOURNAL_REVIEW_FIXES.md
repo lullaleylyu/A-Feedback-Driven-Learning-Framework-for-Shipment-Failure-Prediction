@@ -53,7 +53,7 @@ This note records the skeptical review pass applied on branch `codex/journal-rub
 ## 9. Ranking Metrics
 
 - Location: `8page_Feedback_Risk_Accumulation_Manuscript.docx`, Section 5, paragraph beginning "Ranking evaluation further supports..."
-- Concern: Precision@top20% = 0.9836 is impressive, but the base failure rate is high at 54.83%. A reviewer may object if this is presented without recall/lift context.
+- Concern: Precision@top20% = 0.9841 is impressive, but the base failure rate is high at 54.83%. A reviewer may object if this is presented without recall/lift context.
 - Fix: Added a caution that precision@top-k should be interpreted with recall@top-k and lift, not as a universal future-alert correctness rate.
 
 ## 10. Reporting Script and Summary JSON
@@ -76,8 +76,8 @@ This note records the skeptical review pass applied on branch `codex/journal-rub
 
 ## Residual Reviewer Risks
 
-- Raw input data are not included in the repository, so I did not rerun the full experiment from raw files.
-- A follow-up code review found and fixed a cold-start prior issue in which missing historical/rolling feedback priors used the full-sample target mean. The packaged outputs were not regenerated because raw data are unavailable in the repository, so rerun the corrected pipeline before journal submission and refresh manuscript numbers if needed.
+- Raw input data are not tracked in the repository because of size, but the corrected pipeline was rerun from local raw CSVs downloaded from an accessible DataCo mirror.
+- A follow-up code review found and fixed a cold-start prior issue in which missing historical/rolling feedback priors used the full-sample target mean. The output CSV/JSON files and manuscript metric tables were regenerated after this fix.
 - `Order Status` remains in the configured categorical feature list. The manuscript now discloses that production use requires timestamp verification or exclusion, but the strongest future robustness test would rerun the model without status fields.
 - Cost-sensitive results remain scenario-based because no actual expediting, SLA, customer-loss, or review-capacity costs are available.
 - The paper remains an offline proxy-data validation, not direct semiconductor field validation.

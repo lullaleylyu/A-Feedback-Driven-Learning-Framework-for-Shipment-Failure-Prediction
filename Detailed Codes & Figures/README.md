@@ -18,12 +18,12 @@ The earlier version mainly used a linear SGD/logistic-style model. The enhanced 
 
 | Model | ROC-AUC | PR-AUC | Precision | Recall | F1 | FN | FP | FN5 Cost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| M1 Linear Baseline | 0.7767 | 0.8401 | 0.5995 | 0.9375 | 0.7314 | 931 | 9,329 | 13,984 |
-| M2 Linear Feedback | 0.8351 | 0.8783 | 0.7403 | 0.8007 | 0.7693 | 2,969 | 4,184 | 19,029 |
-| M3 GB Baseline | 0.8018 | 0.8609 | 0.5927 | 0.9954 | 0.7430 | 68 | 10,190 | 10,530 |
-| M4 GB Feedback, F1 threshold | 0.8582 | 0.8944 | 0.7374 | 0.8442 | 0.7872 | 2,321 | 4,478 | 16,083 |
-| M5 GB Feedback, F2 threshold | 0.8582 | 0.8944 | 0.6187 | 0.9819 | 0.7591 | 269 | 9,017 | 10,362 |
-| M6 GB Feedback, cost-optimal FN5 | 0.8582 | 0.8944 | 0.6187 | 0.9819 | 0.7591 | 269 | 9,017 | 10,362 |
+| M1 Linear Baseline | 0.7768 | 0.8401 | 0.5966 | 0.9468 | 0.7320 | 792 | 9,537 | 13,497 |
+| M2 Linear Feedback | 0.8350 | 0.8783 | 0.7509 | 0.7884 | 0.7692 | 3,152 | 3,896 | 19,656 |
+| M3 GB Baseline | 0.8017 | 0.8609 | 0.5924 | 0.9964 | 0.7431 | 54 | 10,212 | 10,482 |
+| M4 GB Feedback, F1 threshold | 0.8575 | 0.8941 | 0.7397 | 0.8383 | 0.7859 | 2,409 | 4,395 | 16,440 |
+| M5 GB Feedback, F2 threshold | 0.8575 | 0.8941 | 0.6232 | 0.9774 | 0.7611 | 336 | 8,805 | 10,485 |
+| M6 GB Feedback, cost-optimal FN5 | 0.8575 | 0.8941 | 0.6232 | 0.9774 | 0.7611 | 336 | 8,805 | 10,485 |
 
 Key interpretation: the enhanced nonlinear feedback model improves ROC-AUC, PR-AUC, and F1 relative to the linear feedback model and the GB baseline in this chronological test split. The F1-optimized feedback GB model reaches the strongest conventional predictive performance among the included models. The F2/cost-sensitive threshold variant shifts the same probability model toward high-recall early-warning behavior; its cost result depends on the assumed false-negative/false-positive ratio and should be treated as scenario analysis, not a calibrated industry cost estimate.
 
@@ -31,11 +31,11 @@ Key interpretation: the enhanced nonlinear feedback model improves ROC-AUC, PR-A
 
 | Ablation Model | ROC-AUC | PR-AUC | Precision | Recall | F1 | FN | FP |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 Baseline Operational | 0.8018 | 0.8609 | 0.5927 | 0.9954 | 0.7430 | 68 | 10,190 |
-| A2 + Historical Feedback | 0.7990 | 0.8589 | 0.5981 | 0.9742 | 0.7412 | 384 | 9,754 |
-| A3 + Rolling Feedback | 0.8573 | 0.8941 | 0.7415 | 0.8338 | 0.7849 | 2,476 | 4,331 |
-| A4 + Escalation | 0.8571 | 0.8938 | 0.7383 | 0.8394 | 0.7856 | 2,392 | 4,433 |
-| A5 Full Feedback Interactions | 0.8582 | 0.8944 | 0.7374 | 0.8442 | 0.7872 | 2,321 | 4,478 |
+| A1 Baseline Operational | 0.8017 | 0.8609 | 0.5924 | 0.9964 | 0.7431 | 54 | 10,212 |
+| A2 + Historical Feedback | 0.7992 | 0.8592 | 0.6127 | 0.9319 | 0.7393 | 1,015 | 8,775 |
+| A3 + Rolling Feedback | 0.8577 | 0.8945 | 0.7447 | 0.8314 | 0.7857 | 2,512 | 4,246 |
+| A4 + Escalation | 0.8578 | 0.8942 | 0.7339 | 0.8461 | 0.7860 | 2,293 | 4,571 |
+| A5 Full Feedback Interactions | 0.8575 | 0.8941 | 0.7397 | 0.8383 | 0.7859 | 2,409 | 4,395 |
 
 The ablation study shows that the largest performance gain comes from adding rolling feedback memory. Escalation and interaction terms provide smaller incremental improvements, but they strengthen the interpretability and framework alignment of the model.
 
@@ -108,4 +108,4 @@ python aggregate_results.py
 
 The enhanced model should be positioned as a stronger early-warning and risk-ranking framework. It now has a clearer empirical advantage over the previous linear version, especially in ROC-AUC, PR-AUC, and F1. The cost-sensitive version should be used when the operational objective is to reduce missed shipment failures under an asymmetric false-negative cost assumption.
 
-Important code-review caveat: source code now initializes cold-start feedback priors with a fixed neutral prior rather than the full-sample target mean. The raw files are not included here, so regenerate the result CSV/JSON files before final journal submission and refresh manuscript numbers if they change.
+Important code-review note: source code now initializes cold-start feedback priors with a fixed neutral prior rather than the full-sample target mean. The output CSV/JSON files in this branch were regenerated after that fix.

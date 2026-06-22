@@ -24,13 +24,7 @@ This pass reviewed every source and documentation file in the repository, with e
 - Location: `Detailed Codes & Figures/src/feedback_features.py`, prior fill logic for historical, rolling, EWMA, and spread-comparison feedback features.
 - Concern: When a group had no prior observations, the code initialized missing prior values with `out['shipment_failure'].mean()`, which uses the full dataset, including future test labels. This is a conceptually real leakage path even if the practical effect may be small.
 - Fix: Added `DEFAULT_PRIOR_RATE = 0.5` and `_prior_series(...)`, then replaced full-sample mean initialization and full-sample spread thresholds with row-wise priors plus a fixed cold-start prior. Future reruns will no longer use future labels for cold-start feedback values.
-- Residual action: Raw data are not included in this repository, so the existing packaged metrics were not regenerated after this code repair. Before journal submission, rerun `run_all.sh` with the raw files and refresh the manuscript numbers if they change.
-
-## P1: Reported outputs are historical artifacts after source-code repair
-
-- Location: `Detailed Codes & Figures/outputs/*.csv`, `Detailed Codes & Figures/outputs/*.json`, and manuscript metric tables.
-- Concern: The packaged outputs were generated before the cold-start-prior leakage guard above. They remain useful as the currently supplied run artifacts but should not be treated as regenerated under the corrected code.
-- Fix: Added this finding explicitly. The source is safer for the next rerun; metrics should be refreshed from raw data before final submission.
+- Follow-up: The corrected pipeline was rerun after this repair using the DataCo files downloaded from an accessible GitHub mirror of the Mendeley/Kaggle dataset. The output CSV/JSON files and manuscript metric tables now reflect the corrected run.
 
 ## P2: Access-log features are static global proxies
 
@@ -60,4 +54,4 @@ This pass reviewed every source and documentation file in the repository, with e
 
 - `Order Status` remains in `CATEGORICAL_FEATURES` and in `fb_orderstatus_late_rate`. It is not the same as `Delivery Status`, but production use still requires timestamp verification. A strong robustness rerun should exclude status fields and compare results.
 - The HistGradientBoosting pipeline ordinal-encodes categorical features. This is reproducible, but it imposes an artificial ordering unless the installed scikit-learn version supports categorical handling configured explicitly. A robustness rerun with one-hot encoded tree models or native categorical configuration would strengthen the paper.
-- The repository does not include raw DataCo/access-log files, so full end-to-end reproduction could not be executed in this pass.
+- Raw DataCo/access-log files are intentionally ignored because of size. For exact reproduction, download the three raw files named in the README and rerun `bash run_all.sh /path/to/data outputs`.
