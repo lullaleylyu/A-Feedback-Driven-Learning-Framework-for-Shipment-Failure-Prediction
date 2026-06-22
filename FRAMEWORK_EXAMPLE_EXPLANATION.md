@@ -28,9 +28,9 @@
 
 > This shipment is normal or only medium risk.
 
-## Step 1: Layer 1, Operational Disturbances
+## Step 1: Layer 1, Data Ingestion & Anomaly Detection
 
-你的 framework 先看 operational disturbance drivers，也就是可能造成风险的背景因素：
+你的 framework 先把 static context 和 dynamic anomaly signals 放在一起看。也就是说，它不是硬分“扰动”和“信号”，而是问：ERP/WMS/TMS 这些系统里能看到哪些异常正在出现？
 
 - transportation pressure,
 - warehouse execution issues,
@@ -38,11 +38,11 @@
 - product/category instability,
 - customer commitment pressure.
 
-中文理解：先问“这个 shipment 所在的运营环境有没有潜在不稳定？”
+中文理解：先问“这个 shipment 所在的运营环境有没有潜在不稳定，而且这种不稳定有没有在数据里显现出来？”
 
-## Step 2: Layer 2, Weak Signals
+## Step 2: Layer 2, Dynamic Risk Escalation Engine
 
-然后它不是等 failure 发生，而是找 weak signals：
+然后它不是等 failure 发生，而是把 weak signals 转成 risk escalation mechanisms：
 
 - 最近同一个 region 的 late-delivery rate 变高；
 - 同一个 shipping mode 最近表现不稳定；
@@ -50,8 +50,6 @@
 - 类似 lane 的 shipment volume 上升，说明 fulfillment pressure 增大。
 
 这些单独看都不一定严重。But together, they are early warning signals.
-
-## Step 3: Layer 3, Risk Accumulation
 
 这就是论文最核心的地方。框架把 weak signals 转成四种 escalation mechanisms：
 
@@ -77,7 +75,7 @@
 
 这就是 `risk accumulation`。
 
-## Step 4: Layer 4, ML Prediction and Ranking
+## Step 3: Layer 3, Predictive Analytics Engine
 
 这些 signals 被转成 features，比如：
 
@@ -98,7 +96,7 @@
 
 在 corrected results 里，top 20% highest-risk shipments capture `35.78%` of failures. 这说明这个模型可以帮助团队 prioritize。
 
-## Step 5: Layer 5, Decision Support
+## Step 4: Layer 4, Cost-Sensitive Decision Support
 
 假设这个 shipment 被排进 high-risk group。
 
