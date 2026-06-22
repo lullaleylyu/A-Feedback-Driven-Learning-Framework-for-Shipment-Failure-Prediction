@@ -150,7 +150,8 @@ def main(output_dir=config.DEFAULT_OUTPUT_DIR):
         'test_rows': int(len(test_idx)),
         'target_rate_all': float(build_summary.get('target_rate_all', y.mean())),
         'best_by_f1': results.iloc[0].to_dict(),
-        'best_cost_fn5': cost_df.sort_values('Total_Cost').iloc[0].to_dict(),
+        'best_cost_fn5': cost_df.loc[cost_df['Threshold_Policy'].eq('cost_fn5')].iloc[0].to_dict(),
+        'lowest_cost_scenario': cost_df.sort_values('Total_Cost').iloc[0].to_dict(),
         'raw_data_note': 'Raw DataCo and access-log files are not included in this zip because of file size. Place them in /mnt/data or provide a data directory containing the expected filenames.'
     }
     save_json(summary, output_dir / 'enhanced_experiment_summary.json')

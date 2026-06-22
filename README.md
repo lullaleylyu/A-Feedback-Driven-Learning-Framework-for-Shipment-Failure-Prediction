@@ -1,6 +1,6 @@
 # A-Feedback-Driven-Learning-Framework-for-Shipment-Failure-Prediction
 
-# Feedback-Driven Supply Chain Reliability Prediction — Modular Code Package
+# Feedback-Driven Supply Chain Reliability Prediction - Modular Code Package
 
 This package reproduces the experiments for the manuscript framework:
 
@@ -11,30 +11,31 @@ The package has been refactored from a single research script into separate modu
 ## Package structure
 
 ```text
-semiconductor_framework_modular_package/
-├── run_main_experiment.py              # Main model comparison experiment
-├── run_extended_experiments.py         # Ablation + cost-sensitive experiments
+Detailed Codes & Figures/
+├── build_features.py                   # Builds the leakage-controlled modeling frame
+├── train_single_model.py               # Trains one configured model per process
+├── aggregate_results.py                # Aggregates metrics, thresholds, figures, and summary JSON
+├── run_enhanced_experiment.py          # Convenience entry point
+├── run_all.sh                          # Full enhanced experiment workflow
 ├── requirements.txt
 ├── README.md
 ├── src/
 │   ├── config.py                       # Feature lists, paths, random seed, cost settings
 │   ├── data_loader.py                  # CSV loading and data dictionary export
 │   ├── preprocessing.py                # Target creation, date sorting, base variables
-│   ├── feedback_features.py            # Historical feedback, escalation, risk score
+│   ├── feedback_features.py            # Historical feedback, rolling memory, escalation, risk score
 │   ├── models.py                       # sklearn pipelines
 │   ├── evaluation.py                   # Metrics, thresholds, cost function
 │   ├── visualization.py                # Result charts
-│   └── reporting.py                    # JSON/zip/output helpers
-├── outputs/                            # Existing result files and generated outputs
-│   ├── experiment_results.csv
-│   ├── ablation_study_results.csv
-│   ├── cost_sensitive_results.csv
-│   ├── monthly_stability.csv
-│   ├── feature_importance_top30.csv
-│   └── figures/
-├── data/
-│   └── modeling_feature_sample_5000.csv
-└── legacy/                             # Original single-file scripts for reference
+│   └── reporting.py                    # JSON/output helpers
+└── outputs/                            # Existing result files and generated outputs
+    ├── enhanced_model_results.csv
+    ├── enhanced_ablation_results.csv
+    ├── cost_sensitivity_results.csv
+    ├── ranking_metrics_topk.csv
+    ├── enhanced_monthly_stability.csv
+    ├── enhanced_feature_importance_top40.csv
+    └── figures/
 ```
 
 ## Required input files
@@ -55,25 +56,16 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Run the main experiment:
+Run the enhanced experiment workflow:
 
 ```bash
-python run_main_experiment.py --data-dir /mnt/data --output-dir outputs
-```
-
-Run ablation and cost-sensitive experiments:
-
-```bash
-python run_extended_experiments.py --data-dir /mnt/data --output-dir outputs
+cd "Detailed Codes & Figures"
+bash run_all.sh
 ```
 
 ## Main experiment output
 
-`experiment_results.csv` compares:
-
-1. `Framework_RiskScore_Rule`
-2. `Baseline_SGD_Base`
-3. `Feedback_SGD_Adaptive`
+`outputs/enhanced_model_results.csv` compares the linear baseline, linear feedback model, gradient boosting baseline, and enhanced feedback gradient boosting model under F1, F2, and FN5 cost-sensitive threshold policies.
 
 The target is:
 
@@ -97,16 +89,17 @@ Important leakage control:
 
 ## Extended experiment output
 
-`ablation_study_results.csv` evaluates:
+`outputs/enhanced_ablation_results.csv` evaluates:
 
 | Model | Purpose |
 |---|---|
-| M1_Baseline_Operational | Base operational features only |
-| M2_Baseline_plus_Historical_Feedback | Adds historical feedback memory |
-| M3_Baseline_plus_Escalation | Adds persistence/intensity/spread/risk score |
-| M4_Full_Feedback_Framework | Uses all feedback and escalation features |
+| A1_Baseline_Operational | Base operational features only |
+| A2_Plus_Historical_Feedback | Adds shifted expanding historical feedback memory |
+| A3_Plus_Rolling_Feedback | Adds shifted rolling-window and EWMA memory |
+| A4_Plus_Escalation | Adds persistence/intensity/spread/risk score |
+| A5_Full_Feedback_Interactions | Uses all feedback, escalation, and interaction features |
 
-`cost_sensitive_results.csv` evaluates:
+`outputs/cost_sensitivity_results.csv` evaluates:
 
 ```text
 Cost = C_FN * FN + C_FP * FP
@@ -116,13 +109,12 @@ with false-negative costs of 3, 5, and 10 while false-positive cost is 1.
 
 ## Result interpretation
 
-The full feedback framework does not substantially improve conventional ranking metrics compared with the baseline. Its value is mainly operational:
+The enhanced nonlinear feedback model improves ROC-AUC, PR-AUC, and F1 relative to the linear feedback model and GB baseline in the included chronological test split. The result should still be interpreted cautiously:
 
-- It produces a high-recall early-warning behavior.
-- It substantially reduces false negatives in the ablation study.
-- It achieves lower cost under cost-sensitive evaluation when missing a shipment failure is more expensive than generating a false alert.
-
-This supports the model as an interpretable shipment-failure warning framework, not as a high-precision automatic decision model.
+- The dataset is a general DataCo fulfillment dataset, not semiconductor-specific field data.
+- The feedback loop is an offline shifted-memory approximation, not a deployed online learning system.
+- Cost-sensitive results are scenario analyses based on assumed false-negative/false-positive cost ratios.
+- The strongest empirical claim is risk ranking and early-warning triage under the reported split, not causal explanation or automatic intervention.
 
 
 # Operational Reliability Dynamics ML/AI Experiment Package

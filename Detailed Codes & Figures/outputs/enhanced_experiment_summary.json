@@ -40,6 +40,40 @@
   "best_cost_fn5": {
     "ROC_AUC": 0.8581933171841097,
     "PR_AUC": 0.8944401011821688,
+    "Accuracy": 0.6570647758327793,
+    "Precision": 0.6186670049902732,
+    "Recall": 0.9819438850852463,
+    "F1": 0.7590805313408053,
+    "F2": 0.8787452846055888,
+    "Brier": 0.15216923661395704,
+    "Threshold": 0.16999999999999998,
+    "TN": 3163,
+    "FP": 9017,
+    "FN": 269,
+    "TP": 14629,
+    "ConfusionMatrix": [
+      [
+        3163,
+        9017
+      ],
+      [
+        269,
+        14629
+      ]
+    ],
+    "Model": "GB_Feedback_CostOpt_FN5",
+    "Model_Type": "hgb",
+    "Feature_Key": "feedback",
+    "Threshold_Policy": "cost_fn5",
+    "Cost_FN": 5,
+    "Cost_FP": 1,
+    "Total_Cost": 10362,
+    "Cost_per_1000_shipments": 382.67228007976956
+  },
+  "raw_data_note": "Raw DataCo and access-log files are not included in this zip because of file size. Place them in /mnt/data or provide a data directory containing the expected filenames.",
+  "lowest_cost_scenario": {
+    "ROC_AUC": 0.8581933171841097,
+    "PR_AUC": 0.8944401011821688,
     "Accuracy": 0.7055912548932712,
     "Precision": 0.6632412557744886,
     "Recall": 0.9444220700765203,
@@ -69,6 +103,5 @@
     "Cost_FP": 1,
     "Total_Cost": 9628,
     "Cost_per_1000_shipments": 355.56540364871853
-  },
-  "raw_data_note": "Raw DataCo and access-log files are not included in this zip because of file size. Place them in /mnt/data or provide a data directory containing the expected filenames."
+  }
 }

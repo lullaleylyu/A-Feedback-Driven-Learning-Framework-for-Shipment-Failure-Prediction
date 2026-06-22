@@ -25,7 +25,7 @@ The earlier version mainly used a linear SGD/logistic-style model. The enhanced 
 | M5 GB Feedback, F2 threshold | 0.8582 | 0.8944 | 0.6187 | 0.9819 | 0.7591 | 269 | 9,017 | 10,362 |
 | M6 GB Feedback, cost-optimal FN5 | 0.8582 | 0.8944 | 0.6187 | 0.9819 | 0.7591 | 269 | 9,017 | 10,362 |
 
-Key interpretation: the enhanced nonlinear feedback model substantially improves ranking and F1 performance. The F1-optimized feedback GB model reaches the strongest conventional predictive performance. The F2/cost-sensitive threshold variant shifts the same model toward high-recall early-warning behavior and achieves the lowest FN5 cost among the main models.
+Key interpretation: the enhanced nonlinear feedback model improves ROC-AUC, PR-AUC, and F1 relative to the linear feedback model and the GB baseline in this chronological test split. The F1-optimized feedback GB model reaches the strongest conventional predictive performance among the included models. The F2/cost-sensitive threshold variant shifts the same probability model toward high-recall early-warning behavior; its cost result depends on the assumed false-negative/false-positive ratio and should be treated as scenario analysis, not a calibrated industry cost estimate.
 
 ## Ablation result summary
 
