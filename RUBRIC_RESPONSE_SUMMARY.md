@@ -37,6 +37,7 @@ This file records the latest rubric-driven review pass on branch `codex/journal-
 - Fix made: Renumbered the paper so the structure is conventional: Conceptual Framework, Data/Target/Feature Engineering, Results, Ablation/Ranking/Walkthrough, Cost-Sensitive Evaluation, Discussion, Conclusion.
 - Gemini follow-up fix: Reframed the conceptual model from a five-layer outcome chain into a four-layer `Data-to-Decision Architecture`: Data Ingestion & Anomaly Detection, Dynamic Risk Escalation Engine, Predictive Analytics Engine, and Cost-Sensitive Decision Support.
 - Figure update: Replaced the original five-layer figure with a new four-layer framework diagram and updated the caption.
+- Metrics clarification: Added reviewer-proof language explaining that persistence, intensity, and spread are base diagnostic dimensions, while amplification is an interaction mechanism rather than a statistically independent fourth base variable.
 - Remaining note: Some formulas remain in the method section because they are necessary for reproducibility, not in the abstract.
 
 ## E. Experiments / Results
@@ -73,6 +74,7 @@ This file records the latest rubric-driven review pass on branch `codex/journal-
 - Fix made: Kept limitations in the correct section rather than the abstract/conclusion. The limitations bound the claims around proxy data, offline historical simulation, assumed costs, and model complexity.
 - Gemini follow-up fix: Condensed the defensive limitation list into constructive paragraphs on data scope/proxy calibration, production implementation pathways, root-cause triage, and lightweight deployment value.
 - Number-integrity note: Gemini suggested describing the linear feedback improvement as about `5.4%`; the corrected wording uses `3.72 percentage-point absolute gain`, or about `5.1% relative improvement`, from F1 `0.7320` to `0.7692`.
+- Semiconductor extension: Added buffer absorption/slack depletion and risk velocity as future live-deployment variables for semiconductor settings. These are not claimed as current DataCo-tested features because the public dataset lacks die-bank inventory, safety-stock, lead-time slack, and factory-level timestamp granularity.
 
 ## I. Conclusion
 
@@ -103,4 +105,4 @@ This file records the latest rubric-driven review pass on branch `codex/journal-
 
 ## Bottom Line
 
-The paper now has a stronger journal-style structure, cleaner abstract, explicit contribution framing, dedicated related work, a practical four-layer data-to-decision architecture, corrected regenerated metrics, an operational walkthrough, root-cause triage language, and a positive conclusion. The central evidence claim is now appropriately bounded: the framework improves offline risk ranking and early-warning triage on the public DataCo fulfillment dataset, while semiconductor-specific deployment remains the next validation step.
+The paper now has a stronger journal-style structure, cleaner abstract, explicit contribution framing, dedicated related work, a practical four-layer data-to-decision architecture, corrected regenerated metrics, an operational walkthrough, root-cause triage language, MECE-aware escalation-metric framing, and a positive conclusion. The central evidence claim is now appropriately bounded: the framework improves offline risk ranking and early-warning triage on the public DataCo fulfillment dataset, while semiconductor-specific deployment remains the next validation step.

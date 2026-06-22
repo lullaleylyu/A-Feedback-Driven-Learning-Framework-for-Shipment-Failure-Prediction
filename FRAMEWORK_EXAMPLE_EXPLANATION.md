@@ -65,6 +65,8 @@
 4. **Amplification**: 风险是不是互相放大？  
    例如 risky region 加上 unstable shipping mode，比单独一个信号更危险。
 
+这里要注意一个 reviewer 会关心的点：Amplification 不是一个完全独立的新维度。它更像 interaction term。Persistence 是时间维度，Intensity 是严重程度，Spread 是空间/网络范围，而 Amplification 是前三者互相强化时产生的 nonlinear resonance。
+
 所以模型不是简单地说：
 
 > Region risk is high.
@@ -74,6 +76,13 @@
 > Region risk, shipping-mode risk, category risk, and recent rolling memory are reinforcing each other.
 
 这就是 `risk accumulation`。
+
+如果将来落到真实 semiconductor supply chain，还可以扩展两个更行业化的信号：
+
+- **Buffer absorption / slack depletion**: die bank、安全库存、lead-time slack 被消耗得有多快。
+- **Risk velocity**: 风险恶化速度是不是在加快，例如 delay gap 从 1 天变 2 天再变 5 天。
+
+这两个指标现在不写成 DataCo 实证结果，因为当前 public dataset 没有这些 semiconductor-specific fields。但它们非常适合放在 future deployment 或 semiconductor migration path 里。
 
 ## Step 3: Layer 3, Predictive Analytics Engine
 

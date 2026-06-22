@@ -66,11 +66,26 @@ The defensive limitation list was compressed and reframed into a constructive jo
 
 The paper still says clearly that the DataCo experiment is proxy validation rather than direct semiconductor deployment evidence.
 
+### I. MECE Concern for Persistence, Intensity, Spread, and Amplification
+
+Gemini's MECE critique was accepted because it identifies a real reviewer risk. The manuscript now states that persistence, intensity, and spread are the three base diagnostic dimensions: temporal recurrence, magnitude/severity, and spatial/network breadth. Amplification is not presented as a statistically independent fourth base variable. It is explicitly defined as an interaction mechanism that captures nonlinear resonance among the first three dimensions.
+
+This framing prevents a reviewer from saying the paper confuses an independent metric with an interaction term. The revised claim is: the framework is MECE at the level of managerial interpretation, but it does not claim perfect statistical independence among engineered features.
+
+### J. Semiconductor Extension: Buffer Absorption and Risk Velocity
+
+Gemini's semiconductor-specific suggestions were accepted as deployment extensions, not as current empirical features. The manuscript now adds two variables that would be valuable in a live semiconductor deployment:
+
+1. Buffer absorption or slack depletion: the rate at which die-bank inventory, safety stock, or lead-time slack is being consumed.
+2. Risk velocity: acceleration of deterioration across rolling windows, such as a delay gap moving from one day to two days to five days.
+
+These variables are not added to the reported DataCo model because DataCo does not directly observe semiconductor inventory buffers, lead-time slack, or the required factory-level timestamp granularity. This keeps the paper credible while making the semiconductor migration path stronger.
+
 ## Accepted With Modification
 
 ### Semiconductor Claims
 
-Gemini suggested a stronger NIW-oriented framing around high-velocity manufacturing. The manuscript uses this direction but keeps the claim bounded. It says the framework is adaptable to semiconductor contexts, not empirically proven on semiconductor factory data.
+Gemini suggested a stronger NIW-oriented framing around high-velocity manufacturing. The manuscript uses this direction but keeps the claim bounded. It says the framework is adaptable to semiconductor contexts, not empirically proven on semiconductor factory data. The new buffer absorption and risk velocity language strengthens this migration path without overstating current evidence.
 
 ### Cost-Sensitive Decision Support
 
@@ -88,4 +103,4 @@ The formula text was cleaned into display-style mathematical definitions within 
 
 ## Bottom Line
 
-Gemini's strongest useful feedback was to make the paper less like a static prediction study and more like a practical data-to-decision architecture. That change is now reflected in the manuscript, the framework figure, the introduction, related work, discussion, and conclusion.
+Gemini's strongest useful feedback was to make the paper less like a static prediction study and more like a practical data-to-decision architecture. The latest revision also makes the escalation metrics more reviewer-proof by distinguishing base diagnostic dimensions from interaction amplification, and by positioning semiconductor-specific buffer and velocity metrics as deployment extensions rather than current empirical claims.
