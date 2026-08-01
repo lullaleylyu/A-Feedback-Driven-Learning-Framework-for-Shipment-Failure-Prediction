@@ -1,0 +1,2 @@
+Dataset,ModelDir,LotsUsed,TrainLots,ValidationLots,TestLots,OverallTardyRate,TestTardyRate,StartDateMin,StartDateMax
+SMT2020 dataset 4,/mnt/data/smt2020_feedback_risk_package/_work/smt2020_extracted/SMT_2020 - Final/AutoSched/dataset 4/LVHM_E_Model,97428,68199,14614,14615,0.06367779283162951,0.07396510434485118,2018-01-01,2021-12-13
