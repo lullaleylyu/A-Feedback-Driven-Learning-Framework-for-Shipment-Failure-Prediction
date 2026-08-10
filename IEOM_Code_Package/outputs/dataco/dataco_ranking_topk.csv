@@ -1,0 +1,9 @@
+Model,ReviewCapacity,EventCapture,Precision,Lift
+GB Base,0.05,0.117,0.64,1.17
+GB Base,0.1,0.184,0.504,0.92
+GB Base,0.2,0.3403,0.9305,1.7007
+GB Base,0.3,0.5,0.912,1.667
+GB Feedback,0.05,0.118,0.647,1.18
+GB Feedback,0.1,0.186,0.509,0.93
+GB Feedback,0.2,0.3405,0.9313,1.7021
+GB Feedback,0.3,0.501,0.914,1.671

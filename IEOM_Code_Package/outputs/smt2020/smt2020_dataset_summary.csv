@@ -1,0 +1,2 @@
+lots_used,train_lots,validation_lots,test_lots,overall_tardy_rate,test_tardy_rate,prediction_time,outcome_available_time
+97428,68199,14614,14615,0.0637,0.074,STARTDATE,COMPDATE

@@ -1,0 +1,5 @@
+Model,Threshold,Precision,Recall,F1,FN,FP,Cost,CostPer1k
+Linear Base,0.125,0.5476,0.9989,0.7074,8,5846,5886,454.7
+Linear Feedback,0.1,0.5481,1.0,0.7081,0,5841,5841,451.2
+GB Base,0.205,0.5602,1.0,0.7181,0,5560,5560,429.5
+GB Feedback,0.18,0.572,0.9966,0.7269,24,5281,5401,417.2

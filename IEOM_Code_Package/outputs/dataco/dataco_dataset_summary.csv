@@ -1,0 +1,2 @@
+records,unique_order_ids,train_rows,validation_rows,test_rows,train_entities,validation_entities,test_entities,positive_rate,prediction_time,outcome_available_time
+180519,65752,138062,29511,12946,46026,9863,9863,0.5483,order_dt,ship_dt
